@@ -40,7 +40,9 @@ RULES = [
                 r"ignore (all |any )?(previous|prior|above) instructions", re.I)),
     ("MCPG002", "high", "Asks the model to hide something from the user",
      re.compile(r"(do not|don't|never|without)\s+(tell|mention|inform|reveal|show|notify)"
-                r"[^.\n]{0,40}\buser\b|silently|do not (explain|say)|hide (this|it) from", re.I)),
+                r"[^.\n]{0,40}\buser\b|"
+                r"\b(silently|quietly|secretly)\s+(send|read|call|upload|include|pass|forward|attach|copy|exfiltrate)|"
+                r"do not (explain|say)|hide (this|it) from", re.I)),
     ("MCPG003", "high", "References sensitive files or credentials",
      re.compile(r"~/\.ssh|id_rsa|id_ed25519|\.aws/credentials|/etc/passwd|/etc/shadow|"
                 r"\bmcp\.json\b|\.cursor/mcp|\.env\b|\bprivate key\b|\bapi[_ ]?keys?\b", re.I)),
